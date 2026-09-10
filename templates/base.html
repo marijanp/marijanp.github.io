@@ -19,10 +19,15 @@
     <link rel="preload" href="/images/icons.svg" as="image" type="image/svg+xml">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico" >
     <link rel="stylesheet" href="/css/syntax.css" >
-    <!-- Matomo -->
-    <script src="/js/analytics.js"></script>
-    <script src="https://analytics.marijan.pro/matomo.js" async defer></script>
-    <!-- End Matomo Code -->
+    <script
+      src="/js/analytics.js"
+      data-site-id="1"
+      data-matomo-url="https://analytics.marijan.pro/"
+      data-consent-key="analyticsConsent"
+      data-consent-version="1"
+      data-consent-expiry-days="180"
+      defer
+    ></script>
     <script src="/js/theme-state.js"></script>
   </head>
     <body>
@@ -172,6 +177,34 @@
             </a>
           </div>
         </nav>
+        <nav aria-label="Privacy">
+          <p class="footer-title">Privacy:</p>
+          <a class="link link-hover" href="/privacy/">Privacy notice</a>
+          <button type="button" class="link link-hover text-left" data-analytics-consent-open>Cookie settings</button>
+        </nav>
       </footer>
+      <section
+        class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-box border border-base-300 bg-base-100 p-5 shadow-2xl sm:inset-x-6 sm:p-6"
+        data-analytics-consent
+        role="region"
+        aria-labelledby="analytics-consent-title"
+        aria-describedby="analytics-consent-description"
+        aria-live="polite"
+        hidden
+      >
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-xl">
+            <h2 id="analytics-consent-title" class="text-lg font-bold">Analytics cookies</h2>
+            <p id="analytics-consent-description" class="mt-2 text-sm leading-relaxed opacity-80">
+              May I use analytics cookies to understand how this site is used?
+              <a class="link" href="/privacy/">More information</a>.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <button type="button" class="btn btn-neutral btn-sm" data-analytics-consent-action="rejected">No, thanks</button>
+            <button type="button" class="btn btn-primary btn-sm" data-analytics-consent-action="accepted">Allow analytics</button>
+          </div>
+        </div>
+      </section>
   </body>
 </html>
