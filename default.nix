@@ -46,7 +46,7 @@ runCommand "dist"
     cp -r ${NODE_PATH} build/css/node_modules
 
     echo "Running tailwind ..."
-    tailwindcss -i build/css/style.in.css -o build/css/style.css
+    tailwindcss -i build/css/style.in.css -o build/css/style.css --minify
     rm build/css/style.in.css
 
     chmod -R +w build/css/node_modules
@@ -58,5 +58,6 @@ runCommand "dist"
     echo '`test`{.c}' | pandoc --highlight-style=zenburn --template="$tmp" > build/css/syntax.css
 
     echo "Minifying ..."
-    minify --recursive --sync --output $out/ build/
+    # Tailwind owns CSS minification: minify strips required units from rotate: 0deg.
+    minify --recursive --sync --match '~\.(html?|js|json|svg|xml|atom|rss)$' --output $out/ build/
   ''
