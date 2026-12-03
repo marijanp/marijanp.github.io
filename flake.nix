@@ -16,7 +16,8 @@
         inherit system;
         overlays = [
           (final: prev: {
-            nodejs-16_x = final.nodejs;
+            # npmlock2nix's legacy name refers to the current slim Node LTS, not Node 16.
+            nodejs-16_x = final.nodejs-slim;
             npmlock2nix = pkgs.callPackage npmlock2nix { };
             treefmt-nix = import treefmt-nix;
           })

@@ -14,7 +14,8 @@ let
   pkgs = import (getSource "nixpkgs") {
     overlays = [
       (final: prev: {
-        nodejs-16_x = final.nodejs;
+        # npmlock2nix's legacy name refers to the current slim Node LTS, not Node 16.
+        nodejs-16_x = final.nodejs-slim;
         npmlock2nix = pkgs.callPackage (getSource "npmlock2nix") { };
       })
       (import ./overlay.nix)
@@ -27,7 +28,8 @@ in
     inputsFrom = [ pkgs.dist ];
     packages = with pkgs; [
       simple-http-server
-      nodejs
+      nodejs-slim
+      nodejs-slim.npm
       nixpkgs-fmt
       gh-deploy
       srht-deploy

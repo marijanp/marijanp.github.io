@@ -2,7 +2,7 @@
 , soupault
 , tailwindcss_4
 , pandoc
-, nodejs
+, nodejs-slim
 , npmlock2nix
 , minify
 , lib
@@ -18,7 +18,8 @@ let
           ./package-lock.json
         ];
       };
-      inherit nodejs;
+      nodejs = nodejs-slim;
+      nativeBuildInputs = [ nodejs-slim.npm ];
     }
   }/node_modules";
 in
