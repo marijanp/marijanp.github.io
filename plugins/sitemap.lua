@@ -40,7 +40,8 @@ local m = 1
 local count = size(site_index)
 while (n <= count) do
   entry = site_index[n]
-  if (in_section(entry) and tags_match(entry)) then
+  if (in_section(entry) and tags_match(entry) and
+      (not entry["canonical"] or entry["canonical"] == data["site_url"] .. entry["url"])) then
     if entry["date"] then
       entry["date"] = Date.reformat(entry["date"], date_input_formats, "%Y-%m-%dT%H:%M:%S%:z")
     end

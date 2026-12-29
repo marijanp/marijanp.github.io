@@ -111,6 +111,7 @@ widget = "extract-canonical"
   date_formats = ["%F"] # YYYY-MM-DD
 
 [index.fields]
+  canonical = { selector = ["link[rel='canonical']"], extract_attribute = "href" }
   title = { selector = [ "h1#title", "h1" ] }
   author = { selector = [ "a[rel='author']" ] }
   excerpt = { selector = [ "p#excerpt"] }
