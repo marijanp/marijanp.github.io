@@ -6,10 +6,182 @@
     dim --prefersdark;
 }
 
-.sourceCode {
-  overflow: scroll !important;
+:root {
+  --color-base-100: light-dark(#f9fafb, #111b23);
+  --color-base-200: light-dark(#eef3f6, #192933);
+  --color-base-300: light-dark(#d5dfe5, #334752);
+  --color-base-content: light-dark(#1a3040, #e4edf2);
+  --color-primary: light-dark(#006a82, #76d6d5);
+  --color-primary-content: var(--color-base-100);
+  --muted: light-dark(#4d6372, #aac0cb);
+  --rule: 1px solid var(--color-base-300);
+  scrollbar-gutter: stable;
 }
+
+body {
+  width: min(91%, 56.25rem);
+  margin-inline: auto;
+}
+
 .icon {
   height: 1.25em;
   width: auto;
+  fill: currentColor;
+}
+
+.site-header, .site-header nav, .site-header a, .site-footer nav div a {
+  display: flex;
+  align-items: center;
+}
+
+.site-header {
+  min-height: 3.75rem;
+  border-bottom: var(--rule);
+  color: var(--muted);
+}
+
+.site-header nav:first-child {
+  align-self: stretch;
+  gap: clamp(1rem, 4vw, 2.25rem);
+  font-weight: 600;
+}
+
+.site-header nav:first-child a { align-self: stretch; }
+body:has(.profile) .site-header a[href="/"],
+body:has(#blog-posts, #post-date) .site-header a[href="/posts/"] {
+  box-shadow: inset 0 -2px currentColor;
+  color: var(--color-primary);
+}
+
+.profiles { margin-left: auto; }
+.profiles a, .site-header .swap {
+  justify-content: center;
+  width: clamp(2rem, 6vw, 2.75rem);
+  height: 2.75rem;
+}
+
+.profiles::after {
+  content: "";
+  height: 1.25rem;
+  border-right: var(--rule);
+  margin-inline: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+.site-header :is(a, label):hover, .site-footer :is(a, button):hover {
+  color: var(--color-primary);
+}
+
+#content {
+  padding-block: clamp(1.75rem, 4.5vw, 3.75rem);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+#content .link, .prose a[href] {
+  color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+#content .link:hover, .prose a[href]:hover { text-decoration-thickness: 2px; }
+
+.profile {
+  display: grid;
+  align-items: center;
+  gap: 1rem 6%;
+}
+
+.profile h1 {
+  font-weight: 700;
+  font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.profile h1 { margin-bottom: 1.25rem; }
+.profile h1 span { display: block; color: var(--color-primary); }
+.profile p { text-wrap: pretty; }
+.profile p + p { margin-top: 0.75rem; }
+.profile img {
+  width: min(100%, 21.875rem);
+  justify-self: center;
+  border-radius: 0.65rem;
+  object-fit: cover;
+  object-position: 66% center;
+}
+
+@media (width >= 54rem) {
+  .profile { grid-template-columns: 1fr min(39%, 21.875rem); }
+  .profile img { aspect-ratio: 4 / 5; }
+}
+
+@media (width < 54rem) {
+  .profile { max-width: 62ch; margin-inline: auto; }
+  .profile > div { display: contents; }
+  .profile img { grid-row: 2; }
+  .profile h1, .profile p + p { margin: 0; }
+}
+
+.site-footer nav p {
+  font: 600 0.77rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.prose time {
+  font: 0.85rem var(--font-mono);
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+#content .prose {
+  margin-inline: auto;
+  max-width: 68ch;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+  --tw-prose-body: var(--color-base-content);
+  --tw-prose-headings: var(--color-base-content);
+  --tw-prose-bold: var(--color-base-content);
+  --tw-prose-code: var(--color-base-content);
+  --tw-prose-quotes: var(--muted);
+}
+
+.prose h1 { letter-spacing: -0.035em; }
+.prose > address {
+  display: inline;
+  margin-right: 0.25em;
+  font-style: normal;
+}
+.prose a[rel="author"]:not([href]) { text-decoration: none; }
+.prose pre { overflow: auto; }
+
+.site-footer {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  padding-block: 1.5rem;
+  border-top: var(--rule);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.site-footer nav {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.site-footer nav .icon { font-size: 1.1rem; }
+.site-footer nav div a { min-height: 2rem; }
+.license { max-width: 52ch; margin-right: auto; }
+.license .icon { margin-bottom: 0.5rem; }
+.license p a { text-decoration: underline; text-underline-offset: 0.15em; }
+
+@media (width < 60rem) {
+  .license { max-width: none; flex-basis: 100%; order: 1; }
+}
+
+@media (width < 36rem) {
+  .site-footer { justify-content: space-between; column-gap: 0.75rem; }
 }
