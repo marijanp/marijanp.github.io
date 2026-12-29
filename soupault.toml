@@ -77,8 +77,15 @@
   use_section = "posts"
   template = "templates/sitemap.xml"
 
+[widgets.home-title]
+  widget = "insert_html"
+  page = "index.html"
+  selector = "head"
+  html = "<title>Marijan Petričević – Functional Programming, NixOS &amp; DevOps Consultant</title>"
+
 [widgets.post-title]
   widget = "title"
+  exclude_page = "index.html"
   selector = [ "h1#post-title", "h1"]
   default = "marijan"
   append = " - marijan"
@@ -95,6 +102,7 @@ section = "posts"
 
 [widgets.add-meta-description]
 widget = "add-meta-description"
+after = ["home-title", "post-title", "extract-canonical"]
 
 [widgets.extract-canonical]
 widget = "extract-canonical"
