@@ -77,13 +77,13 @@ body:has(#blog-posts, #post-date) .site-header a[href="/posts/"] {
   line-height: 1.7;
 }
 
-#content .link, .prose a[href] {
+#content .link, .prose a[href], .cookie-notice .link {
   color: var(--color-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 
-#content .link:hover, .prose a[href]:hover { text-decoration-thickness: 2px; }
+#content .link:hover, .prose a[href]:hover, .cookie-notice .link:hover { text-decoration-thickness: 2px; }
 
 .profile {
   display: grid;
@@ -195,6 +195,59 @@ body:has(#blog-posts, #post-date) .site-header a[href="/posts/"] {
 .license { max-width: 52ch; margin-right: auto; }
 .license .icon { margin-bottom: 0.5rem; }
 .license p a { text-decoration: underline; text-underline-offset: 0.15em; }
+
+.cookie-notice {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 1;
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+  padding: 1rem;
+  background: var(--color-base-100);
+  border: var(--rule);
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 20px #00152414;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.cookie-notice:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cookie-notice h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-base-content);
+  margin-bottom: 0.25rem;
+}
+
+.cookie-notice > div:first-child { flex: 1 1 22rem; }
+.cookie-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+}
+
+.cookie-actions .btn {
+  height: auto;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.45rem;
+  background: var(--color-base-100);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.cookie-actions .btn:is(:hover, :focus-visible) {
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
 
 @media (width < 60rem) {
   .license { max-width: none; flex-basis: 100%; order: 1; }

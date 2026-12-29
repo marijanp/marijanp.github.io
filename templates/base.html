@@ -128,26 +128,23 @@
         </nav>
       </footer>
       <section
-        class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-box border border-base-300 bg-base-100 p-5 shadow-2xl sm:inset-x-6 sm:p-6"
+        class="cookie-notice"
         data-analytics-consent
-        role="region"
         aria-labelledby="analytics-consent-title"
         aria-describedby="analytics-consent-description"
         aria-live="polite"
         hidden
       >
-        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div class="max-w-xl">
-            <h2 id="analytics-consent-title" class="text-lg font-bold">Analytics cookies</h2>
-            <p id="analytics-consent-description" class="mt-2 text-sm leading-relaxed opacity-80">
-              May I use analytics cookies to understand how this site is used?
-              <a class="link" href="/privacy/">More information</a>.
-            </p>
-          </div>
-          <div class="flex shrink-0 flex-wrap gap-2">
-            <button type="button" class="btn btn-neutral btn-sm" data-analytics-consent-action="rejected">No, thanks</button>
-            <button type="button" class="btn btn-primary btn-sm" data-analytics-consent-action="accepted">Allow analytics</button>
-          </div>
+        <div>
+          <h2 id="analytics-consent-title">Analytics cookies</h2>
+          <p id="analytics-consent-description">
+            May I use analytics cookies to understand how this site is used?
+            <a class="link" href="/privacy/">More information</a>.
+          </p>
+        </div>
+        <div class="cookie-actions">
+          <button type="button" class="btn" data-analytics-consent-action="rejected">No, thanks</button>
+          <button type="button" class="btn" data-analytics-consent-action="accepted">Allow analytics</button>
         </div>
       </section>
   </body>
