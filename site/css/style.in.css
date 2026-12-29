@@ -91,7 +91,7 @@ body:has(#blog-posts, #post-date) .site-header a[href="/posts/"] {
   gap: 1rem 6%;
 }
 
-.profile h1 {
+.profile h1, .posts-heading h1 {
   font-weight: 700;
   font-size: clamp(1.875rem, 3.6vw, 2.625rem);
   line-height: 1.08;
@@ -123,17 +123,35 @@ body:has(#blog-posts, #post-date) .site-header a[href="/posts/"] {
   .profile h1, .profile p + p { margin: 0; }
 }
 
-.site-footer nav p {
+#content:has(#blog-posts) {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.posts-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+#blog-posts table { width: 100%; }
+#blog-posts tr { border-bottom: var(--rule); }
+#blog-posts th, .site-footer nav p {
   font: 600 0.77rem/1.5 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
-.prose time {
+#blog-posts th { text-align: left; padding-bottom: 0.75rem; }
+#blog-posts td { padding-block: 0.9rem; }
+#blog-posts :is(th, td):last-child { text-align: right; padding-left: 1rem; }
+#blog-posts time, .prose time {
   font: 0.85rem var(--font-mono);
   white-space: nowrap;
   color: var(--muted);
 }
+#blog-posts .link:not(:hover) { text-decoration: none; color: inherit; }
 
 #content .prose {
   margin-inline: auto;
@@ -183,5 +201,7 @@ body:has(#blog-posts, #post-date) .site-header a[href="/posts/"] {
 }
 
 @media (width < 36rem) {
+  #blog-posts th, #blog-posts time { font-size: 0.75rem; }
+  #blog-posts td { line-height: 1.45; overflow-wrap: anywhere; }
   .site-footer { justify-content: space-between; column-gap: 0.75rem; }
 }

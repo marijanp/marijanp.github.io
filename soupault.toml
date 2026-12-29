@@ -133,7 +133,7 @@ widget = "extract-canonical"
   index_selector = "div#blog-posts"
   section = "posts"
   index_template = """
-    <table class="table table-zebra">
+    <table>
       <thead>
         <tr>
           <th>Post Title</th>
@@ -147,7 +147,7 @@ widget = "extract-canonical"
             <a class="link" href="{{e.url}}" title="{{e.title}}">{{e.title}}</a>
           </td>
           <td>
-            {{e.date}}
+            <time datetime="{{e.date}}">{{e.date}}</time>
             {% if e.tags %}
             <div class="post-tags">
               <strong>Tags: </strong>
